@@ -14,7 +14,8 @@ import { db } from '../services/firebase';
 
 /**
  * Contexto global de gastos (ExpensesContext.jsx)
- * Corresponde a: User Story #1 (#per-s3-us1) y User Story #5 (#per-s3-us5-pwa) — Sprint 3
+ * Corresponde a: User Story #1 (#per-s3-us1), User Story #5 (#per-s3-us5-pwa) — Sprint 3
+ * y User Story #2 (#per-s4-us2) — Sprint 4 (soporte para receiptUrl opcional)
  * Asignado a: Conrado / Manuel / Jerónimo
  *
  * Fuente de verdad: colección "expenses" de Cloud Firestore (la misma que usa
@@ -35,6 +36,12 @@ const toISOString = (value) => {
   if (typeof value.toDate === 'function') return value.toDate().toISOString();
   const date = new Date(value);
   return Number.isNaN(date.getTime()) ? new Date().toISOString() : date.toISOString();
+};
+
+const normalizeReceiptUrl = (value) => {
+  if (typeof value !== 'string') return null;
+  const trimmed = value.trim();
+  return trimmed || null;
 };
 
 export function ExpensesProvider({ children }) {
@@ -61,6 +68,7 @@ export function ExpensesProvider({ children }) {
             category: data.category || 'Otros',
             notes: String(data.notes ?? ''),
             createdAt: toISOString(data.createdAt),
+            receiptUrl: normalizeReceiptUrl(data.receiptUrl),
           };
         });
         setExpenses(items);
@@ -89,6 +97,7 @@ export function ExpensesProvider({ children }) {
       category: data.category || 'Otros',
       notes: String(data.notes || '').trim(),
       createdAt: serverTimestamp(),
+      receiptUrl: normalizeReceiptUrl(data.receiptUrl),
     };
 
     // Sin await: offline la promesa recién se resuelve al reconectar.
