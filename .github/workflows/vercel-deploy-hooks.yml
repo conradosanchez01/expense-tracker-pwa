@@ -1,0 +1,45 @@
+name: Vercel Deploy Hooks (Colaboradores)
+
+on:
+  push:
+    branches:
+      - feature/sprint4-dispositivos
+      - master
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  trigger-vercel-deploy:
+    name: Disparar Deploy Hook de Vercel
+    runs-on: ubuntu-latest
+    # Si pushea el dueño de la cuenta de Vercel, la integración nativa de Git ya despliega.
+    # Si pushea un colaborador (o se ejecuta manualmente con workflow_dispatch), dispara el Deploy Hook.
+    if: github.event_name == 'workflow_dispatch' || github.actor != 'conradosanchez01'
+
+    steps:
+      - name: Llamar al Deploy Hook correspondiente
+        env:
+          BRANCH_NAME: ${{ github.ref_name }}
+          HOOK_SPRINT4: ${{ secrets.VERCEL_DEPLOY_HOOK_SPRINT4 }}
+          HOOK_MASTER: ${{ secrets.VERCEL_DEPLOY_HOOK_MASTER }}
+        run: |
+          if [ "$BRANCH_NAME" = "feature/sprint4-dispositivos" ]; then
+            HOOK_URL="$HOOK_SPRINT4"
+            SECRET_NAME="VERCEL_DEPLOY_HOOK_SPRINT4"
+          elif [ "$BRANCH_NAME" = "master" ]; then
+            HOOK_URL="$HOOK_MASTER"
+            SECRET_NAME="VERCEL_DEPLOY_HOOK_MASTER"
+          else
+            echo "Rama '$BRANCH_NAME' sin Deploy Hook configurado. Se omite."
+            exit 0
+          fi
+
+          if [ -z "$HOOK_URL" ]; then
+            echo "Error: falta configurar el secret $SECRET_NAME en GitHub Actions."
+            exit 1
+          fi
+
+          echo "Disparando Deploy Hook de Vercel para la rama '$BRANCH_NAME'..."
+          curl -fsS -X POST "$HOOK_URL" > /dev/null
+          echo "Deploy solicitado correctamente en Vercel."
