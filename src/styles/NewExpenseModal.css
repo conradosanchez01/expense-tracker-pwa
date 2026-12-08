@@ -258,3 +258,145 @@
 .new-expense-modal__btn--submit:hover {
   background-color: var(--color-primary-dark, #059669);
 }
+
+.new-expense-modal__btn:disabled,
+.new-expense-modal__close-btn:disabled,
+.new-expense-modal__chip:disabled,
+.new-expense-modal__receipt-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* ---------- Captura, preview y subida de comprobante (Sprint 4 US #3 / US #4) ---------- */
+.visually-hidden {
+  position: absolute;
+  clip-path: inset(50%);
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  white-space: nowrap;
+}
+
+.new-expense-modal__receipt-actions,
+.new-expense-modal__receipt-preview-actions,
+.new-expense-modal__upload-error-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.new-expense-modal__receipt-btn {
+  flex: 1 1 140px;
+  min-height: 48px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.1s ease;
+}
+
+.new-expense-modal__receipt-btn:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.new-expense-modal__receipt-btn--primary {
+  background-color: var(--color-surface-active, #ECFDF5);
+  color: var(--color-primary-dark, #059669);
+  border: 1.5px solid var(--color-primary, #10B981);
+}
+
+.new-expense-modal__receipt-btn--primary:hover:not(:disabled) {
+  background-color: rgba(16, 185, 129, 0.16);
+}
+
+.new-expense-modal__receipt-btn--secondary {
+  background-color: var(--color-input-bg, #F9FAFB);
+  color: var(--color-text, #1F2937);
+  border: 1px solid var(--color-border, #E5E7EB);
+}
+
+.new-expense-modal__receipt-btn--secondary:hover:not(:disabled) {
+  background-color: var(--color-border, #E5E7EB);
+}
+
+.new-expense-modal__receipt-btn--danger {
+  background-color: rgba(192, 57, 43, 0.1);
+  color: var(--color-danger, #C0392B);
+  border: 1px solid rgba(192, 57, 43, 0.35);
+}
+
+.new-expense-modal__receipt-btn--danger:hover:not(:disabled) {
+  background-color: rgba(192, 57, 43, 0.18);
+}
+
+.new-expense-modal__receipt-status {
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background-color: var(--color-surface-active, #ECFDF5);
+  color: var(--color-primary-dark, #059669);
+  font-size: 14px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.new-expense-modal__receipt-preview {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px;
+  border-radius: 14px;
+  border: 1px solid var(--color-border, #E5E7EB);
+  background-color: var(--color-input-bg, #F9FAFB);
+}
+
+.new-expense-modal__receipt-img {
+  width: 100%;
+  max-height: 220px;
+  object-fit: contain;
+  border-radius: 10px;
+  background-color: var(--color-bg, #F4F6F8);
+}
+
+.new-expense-modal__receipt-meta {
+  margin: 0;
+  font-size: 12px;
+  color: var(--color-text-secondary, #4B5563);
+  text-align: center;
+}
+
+.new-expense-modal__upload-error {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px;
+  border-radius: 12px;
+  background-color: #FEF2F2;
+  border: 1px solid #FECACA;
+}
+
+.new-expense-modal__upload-error-text {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 500;
+  color: #B91C1C;
+  line-height: 1.4;
+}
+
+:root[data-theme='dark'] .new-expense-modal__feedback--error,
+:root[data-theme='dark'] .new-expense-modal__upload-error {
+  background-color: rgba(248, 113, 113, 0.14);
+  border-color: rgba(248, 113, 113, 0.4);
+}
+
+:root[data-theme='dark'] .new-expense-modal__feedback--error,
+:root[data-theme='dark'] .new-expense-modal__upload-error-text {
+  color: #FCA5A5;
+}
