@@ -1,0 +1,9 @@
+.qr-modal { width: min(92vw, 420px); margin: auto; padding: 16px; border: 0; border-radius: 16px; text-align: center; background: var(--color-surface); color: var(--color-text); }
+.qr-modal::backdrop { background: rgb(0 0 0 / 0.6); }
+.qr-modal video { width: 100%; border-radius: 12px; }
+.qr-modal button { display: block; width: 100%; margin-top: 8px; padding: 12px; border: 1px solid var(--color-border); border-radius: 10px; background: transparent; color: inherit; font: inherit; }
+.qr-modal__error { color: var(--color-danger, #c0392b); }
+.qr-banner { padding: 10px 12px; border-radius: 10px; background: #fef3c7; color: #78350f; overflow-wrap: anywhere; }
+.qr-banner--complete { background: #dcfce7; color: #14532d; }
+.qr-banner--partial { background: #dbeafe; color: #1e3a8a; }
+.qr-banner button { margin: 8px 8px 0 0; }

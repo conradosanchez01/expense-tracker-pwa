@@ -8,6 +8,8 @@ import {
   isValidImageFile,
   optimizeImage,
 } from '../utils/imageOptimizer';
+import { parseQr } from '../utils/qrParser';
+import QrScannerModal from './QrScannerModal';
 import '../styles/NewExpenseModal.css';
 
 /**
@@ -33,6 +35,9 @@ export default function NewExpenseModal({ isOpen, onClose, onSave }) {
   const [categoria, setCategoria] = useState(CATEGORIES[0].name);
   const [descripcion, setDescripcion] = useState('');
   const [error, setError] = useState('');
+
+  const [qrOpen, setQrOpen] = useState(false);
+  const [qrResult, setQrResult] = useState(null);
 
   const [receiptData, setReceiptData] = useState(null);
   const [receiptPreviewUrl, setReceiptPreviewUrl] = useState(null);
@@ -87,6 +92,8 @@ export default function NewExpenseModal({ isOpen, onClose, onSave }) {
     setError('');
     setIsOptimizing(false);
     setIsUploading(false);
+    setQrOpen(false);
+    setQrResult(null);
     clearReceiptState();
   }, [clearReceiptState]);
 
@@ -172,6 +179,18 @@ export default function NewExpenseModal({ isOpen, onClose, onSave }) {
   const handleRemoveReceipt = () => {
     if (isUploading || isOptimizing) return;
     clearReceiptState();
+  };
+
+  const handleQr = (text) => {
+    const result = parseQr(text);
+    const data = result.data || {};
+    if (data.title) setNombre(data.title);
+    if (data.amount) setMonto(String(data.amount));
+    if (data.category) setCategoria(data.category);
+    if (data.notes !== undefined) setDescripcion(data.notes);
+    setError('');
+    setQrResult(result);
+    setQrOpen(false);
   };
 
   const validateForm = () => {
@@ -279,6 +298,7 @@ export default function NewExpenseModal({ isOpen, onClose, onSave }) {
   }
 
   return createPortal(
+    <>
     <dialog
       ref={dialogRef}
       className="new-expense-modal"
@@ -310,6 +330,38 @@ export default function NewExpenseModal({ isOpen, onClose, onSave }) {
         </header>
 
         <form className="new-expense-modal__form" onSubmit={handleSubmit} noValidate>
+          <button
+            type="button"
+            className="new-expense-modal__receipt-btn new-expense-modal__receipt-btn--secondary"
+            disabled={isUploading}
+            onClick={() => setQrOpen(true)}
+          >
+            🔳 Escanear QR
+          </button>
+
+          {qrResult && (
+            <div className={`qr-banner qr-banner--${qrResult.status}`} role="status">
+              {qrResult.status === 'complete' && 'QR leído: se completaron los datos del gasto. Revisalos antes de guardar.'}
+              {qrResult.status === 'partial' && 'Factura AFIP detectada: cargamos el monto y los datos en notas. Completá el nombre y la categoría.'}
+              {qrResult.status === 'unsupported' && (
+                <>
+                  Este QR no corresponde a un comprobante compatible: “{qrResult.raw.slice(0, 60)}”
+                  <br />
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setDescripcion((prev) => [prev, qrResult.raw].filter(Boolean).join('\n'));
+                      setQrResult(null);
+                    }}
+                  >
+                    Copiar en notas
+                  </button>
+                  <button type="button" onClick={() => setQrOpen(true)}>Reintentar</button>
+                </>
+              )}
+            </div>
+          )}
+
           <div className="new-expense-modal__field">
             <label htmlFor="expense-name" className="new-expense-modal__label">
               Nombre del gasto <span aria-hidden="true">*</span>
@@ -557,7 +609,9 @@ export default function NewExpenseModal({ isOpen, onClose, onSave }) {
           </div>
         </form>
       </div>
-    </dialog>,
+    </dialog>
+    {isOpen && qrOpen && <QrScannerModal onDetect={handleQr} onClose={() => setQrOpen(false)} />}
+    </>,
     document.body
   );
 }
