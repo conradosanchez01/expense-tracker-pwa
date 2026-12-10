@@ -1,7 +1,8 @@
-import { useRef } from 'react';
+import { useRef, useState } from 'react';
 import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import { useExpenses } from '../context/ExpensesContext';
 import { formatAmount, formatDate } from '../data/categories';
+import { getReceiptThumbnail } from '../services/cloudinary';
 import CategoryBadge from '../components/CategoryBadge';
 import '../styles/expenses.css';
 
@@ -21,6 +22,8 @@ export default function ExpenseDetailScreen() {
   const location = useLocation();
   const { getExpenseById, removeExpense, isLoaded } = useExpenses();
   const confirmDialogRef = useRef(null);
+
+  const [failedUrl, setFailedUrl] = useState(null);
 
   const expense = getExpenseById(id);
 
@@ -82,6 +85,8 @@ export default function ExpenseDetailScreen() {
 
   const displayTitle = expense.title || expense.description || 'Sin título';
 
+  const receipt = getReceiptThumbnail(expense.receiptUrl, 800);
+
   return (
     <main className="expense-detail">
       <header className="expense-detail__header">
@@ -116,6 +121,20 @@ export default function ExpenseDetailScreen() {
           </p>
         </div>
       </section>
+
+      {receipt && (
+        <section className="expense-detail__receipt">
+          <span className="expense-detail__label">Comprobante</span>
+          {failedUrl === receipt ? (
+            <p role="status">📎 No se pudo cargar el comprobante. Revisá tu conexión.</p>
+          ) : (
+            <a href={expense.receiptUrl} target="_blank" rel="noreferrer">
+              <img src={receipt} alt={`Comprobante de ${displayTitle}`} onError={() => setFailedUrl(receipt)} />
+              <span>Tocá la imagen para verla completa</span>
+            </a>
+          )}
+        </section>
+      )}
 
       <div className="expense-detail__actions">
         <button

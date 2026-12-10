@@ -120,3 +120,8 @@ Auditoría Mobile ejecutada sobre la aplicación publicada en HTTPS (`68` Rendim
 | **Modal de carga** | Pantalla `transparentModal` en el Stack con `Animated` (`NewExpenseModal.js`). | Etiqueta nativa `<dialog>` con `.showModal()`, `createPortal` y `::backdrop` (`NewExpenseModal.jsx`). |
 | **Instalación y distribución** | Mediante Expo Go en desarrollo o compilación nativa para Play Store / App Store. | Acceso directo por URL HTTPS, instalable desde Chrome (`beforeinstallprompt`) o Safari (*Agregar a inicio*) mediante `manifest.json`. |
 | **Funcionamiento offline** | Bundle empaquetado localmente dentro de la app instalada. | Service Worker generado con Workbox (`vite-plugin-pwa`) que pre-cachea HTML, CSS, JS e íconos, con fallback SPA (`vercel.json`). |
+
+
+## 📷 Sprint 4: comprobantes y lectura de QR
+
+Ver [DISPOSITIVOS.md](./DISPOSITIVOS.md). Requiere `VITE_CLOUDINARY_CLOUD_NAME` y `VITE_CLOUDINARY_UPLOAD_PRESET`. App: https://expense-tracker-pwa-pink.vercel.app/

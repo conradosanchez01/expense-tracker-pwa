@@ -323,3 +323,7 @@
   flex: 1;
   min-height: 48px;
 }
+.expense-card__thumb { width: 48px; height: 48px; flex: 0 0 48px; margin-right: 12px; object-fit: cover; border-radius: 8px; display: grid; place-items: center; }
+.expense-card__thumb + .expense-card__info { flex: 1; min-width: 0; }
+.expense-detail__receipt { margin-top: 16px; text-align: center; color: var(--color-text-secondary); }
+.expense-detail__receipt img { display: block; max-width: 100%; margin: 8px auto; border-radius: 12px; }
