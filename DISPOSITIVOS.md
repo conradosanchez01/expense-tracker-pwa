@@ -22,3 +22,25 @@
 
 **Capturas y video:** COMPLETAR (foto → guardado → detalle).
 
+## Sensor
+
+**Elegido:** Lectura de QR, para autocompletar el formulario de "Nuevo Gasto" sin pagar, hacer OCR ni guardar fotos.
+
+**API:** `getUserMedia()` + `BarcodeDetector` nativo, con `jsQR` sobre canvas como respaldo para los navegadores sin soporte.
+
+**Permisos:** se explica para qué se usa la cámara y recién al tocar "Usar la cámara" se pide el permiso. La cámara se apaga al detectar un QR o cerrar.
+
+**Sin cámara o permiso rechazado:** se muestra un aviso y se puede leer desde una imagen o cargar a mano.
+
+**Formatos:** JSON propio (4 campos), QR de factura AFIP/ARCA (monto y notas) y otros (aviso, sin modificar el formulario).
+
+| Dispositivo / navegador | Cámara en vivo | Desde imagen |
+| --- | --- | --- |
+| Android Chrome | COMPLETAR | COMPLETAR |
+| iPhone Safari | COMPLETAR | COMPLETAR |
+| PC Chrome | COMPLETAR | COMPLETAR |
+| PC Firefox | COMPLETAR | COMPLETAR |
+
+**En React Native:** se usaría `expo-camera` (`CameraView` con `onBarcodeScanned`), con permisos nativos mediante `useCameraPermissions()` y sin necesidad de `jsQR` para la cámara en vivo.
+
+**Capturas / video en celular real:** COMPLETAR.
