@@ -10,7 +10,7 @@
 
 | Foto de prueba | Antes | Después |
 | --- | --- | --- |
-| Samsung galaxy s25 FE | 2.88mb | 84.6 KB |
+| Samsung Galaxy S25 FE | 2.88 MB | 84.6 KB |
 
 **Cloudinary y Firestore:** `uploadReceipt()` envía un `FormData` con el preset `unsigned` y devuelve `secure_url`, que se guarda en `receiptUrl` (o `null`). El listado pide `w_200,q_auto` y el detalle `w_800,q_auto`.
 
@@ -18,7 +18,7 @@
 
 | Dispositivo / navegador | Cámara | Galería |
 | --- | --- | --- |
-| Samsun galaxy s25 FE / Chrome | Funciona |Funciona parcialmente|
+| Samsung Galaxy S25 FE / Chrome | Funciona | Funciona parcialmente |
 
 **Capturas y video:** 
 [Video del flujo](./docs/sprint4/flujo.mp4)
@@ -45,6 +45,6 @@
 **En React Native:** se usaría `expo-camera` (`CameraView` con `onBarcodeScanned`), con permisos nativos mediante `useCameraPermissions()` y sin necesidad de `jsQR` para la cámara en vivo.
 
 **Capturas / video en celular real:** 
-![Permiso](./docs/sprint4/permiso.png)
-![Permiso rechazado](./docs/sprint4/rechazo.png)
-![QR leído](./docs/sprint4/qr.png)
+![Permiso](./docs/sprint4/permiso.jpeg)
+![Permiso rechazado](./docs/sprint4/rechazo.jpeg)
+![QR leído](./docs/sprint4/qr.jpeg)
