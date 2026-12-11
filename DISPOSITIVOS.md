@@ -10,7 +10,7 @@
 
 | Foto de prueba | Antes | Después |
 | --- | --- | --- |
-| (dispositivo) | COMPLETAR | COMPLETAR |
+| Samsung galaxy s25 FE | 2.88mb | 84.6 KB |
 
 **Cloudinary y Firestore:** `uploadReceipt()` envía un `FormData` con el preset `unsigned` y devuelve `secure_url`, que se guarda en `receiptUrl` (o `null`). El listado pide `w_200,q_auto` y el detalle `w_800,q_auto`.
 
@@ -18,9 +18,10 @@
 
 | Dispositivo / navegador | Cámara | Galería |
 | --- | --- | --- |
-| COMPLETAR | | |
+| Samsun galaxy s25 FE / Chrome | Funciona |Funciona parcialmente|
 
-**Capturas y video:** COMPLETAR (foto → guardado → detalle).
+**Capturas y video:** 
+[Video del flujo](./docs/sprint4/flujo.mp4)
 
 ## Sensor
 
@@ -36,11 +37,14 @@
 
 | Dispositivo / navegador | Cámara en vivo | Desde imagen |
 | --- | --- | --- |
-| Android Chrome | COMPLETAR | COMPLETAR |
-| iPhone Safari | COMPLETAR | COMPLETAR |
-| PC Chrome | COMPLETAR | COMPLETAR |
-| PC Firefox | COMPLETAR | COMPLETAR |
+| Android Chrome | Funciona | Funciona |
+| iPhone Safari | No probado | No probado |
+| PC Chrome | No probado | Funciona |
+| PC Firefox | No probado | No probado |
 
 **En React Native:** se usaría `expo-camera` (`CameraView` con `onBarcodeScanned`), con permisos nativos mediante `useCameraPermissions()` y sin necesidad de `jsQR` para la cámara en vivo.
 
-**Capturas / video en celular real:** COMPLETAR.
+**Capturas / video en celular real:** 
+![Permiso](./docs/sprint4/permiso.png)
+![Permiso rechazado](./docs/sprint4/rechazo.png)
+![QR leído](./docs/sprint4/qr.png)
